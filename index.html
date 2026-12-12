@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nurul Nyi Qoniah portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of an ERP functional consultant and data analyst. Visitors read her career timeline, Odoo implementation work, data and machine learning projects, side projects, skills and contact links. Aluminium and black layout with an orange accent, an illustrated ERP flow panel and a horizontal career scale. Also known as a resume site or personal homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#f7f7f8,#1d1f22);--ink:light-dark(#0f1012,#ecedef);--mute:light-dark(#5b5f66,#9a9fa7);--line:light-dark(#c9ccd1,#2e3136);--acc:#ff4f00;--deep:light-dark(#0f1012,#0a0b0c);--on-deep:#ecedef}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:500;margin:0;line-height:1.05}
+h1{font-size:clamp(36px,5.4vw,56px);letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.6vw,40px);letter-spacing:-.01em;margin-bottom:28px}
+h3{font-size:19px;line-height:1.25}
+p{margin:0}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:20px;align-items:center;padding:12px max(5vw,16px);max-width:none}
+nav b{font-weight:600;margin-right:auto;white-space:nowrap}
+nav .scroll{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}
+nav .scroll a{flex:none;text-decoration:none;color:var(--mute);padding:10px 0}
+nav .scroll a:hover{color:var(--ink)}
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.role{font-size:clamp(18px,2vw,22px);margin:14px 0 18px;color:var(--mute)}
+.role span{color:var(--acc)}
+.lead{max-width:56ch;font-size:17px}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;border:1px solid var(--ink);text-decoration:none;font-weight:500}
+.btn.p{background:var(--ink);color:var(--bg)}
+.btn:hover{border-color:var(--acc)}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.facts{display:flex;flex-wrap:wrap;gap:28px;margin-top:32px}
+.facts div{font-size:14px;color:var(--mute)}
+.facts strong{display:block;font-size:30px;font-weight:500;color:var(--ink);line-height:1.1}
+.panel svg{width:100%;height:auto;display:block}
+/* scale */
+.scale{background:var(--deep);color:var(--on-deep)}
+.scale h2{color:var(--on-deep)}
+.track{position:relative;margin-top:8px}
+.years{position:relative;height:34px;border-top:2px solid #ecedef;font-size:14px;color:#9a9fa7}
+.years span{position:absolute;top:0;border-left:1px solid #3a3d42;padding:8px 0 0 6px;height:34px}
+.rows{display:grid;gap:8px;margin-top:10px}
+.row{position:relative;height:40px}
+.bar{position:absolute;top:0;height:40px;border-radius:4px;background:#2a2d32;display:flex;align-items:center;padding:0 10px;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#ecedef}
+.bar.now{background:var(--acc);color:#0f1012;font-weight:600}
+.bar.edu{background:transparent;border:1px solid #5a5e65}
+.note{font-size:13px;color:#9a9fa7;margin-top:14px}
+@media(max-width:760px){.rows{display:none}.list-tl{display:grid!important}}
+.list-tl{display:none;gap:14px;margin-top:6px}
+.list-tl div{border-left:2px solid #3a3d42;padding-left:12px}
+.list-tl div.now{border-color:var(--acc)}
+.list-tl small{color:#9a9fa7;display:block;font-size:13px}
+/* experience */
+.xp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.cur{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:clamp(20px,3vw,32px)}
+.cur .when{color:var(--acc);font-weight:500;font-size:14px}
+.cur h3{font-size:24px;margin:6px 0 4px}
+.cur ul{margin:16px 0 0;padding-left:18px}
+.cur li{margin:6px 0}
+.flow{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px;font-size:14px}
+.flow span{padding:6px 10px;border:1px solid var(--line);border-radius:4px;background:var(--bg)}
+.flow i{font-style:normal;color:var(--acc);align-self:center}
+.past{display:grid;gap:0}
+.past article{padding:16px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16px}
+.past article:first-child{padding-top:0}
+.past .d{font-size:14px;color:var(--mute)}
+.past p{color:var(--mute);font-size:15px;margin-top:4px}
+@media(max-width:860px){.hero .wrap,.xp{grid-template-columns:minmax(0,1fr)}.past article{grid-template-columns:minmax(0,1fr);gap:2px}}
+/* projects */
+.groups{display:grid;gap:44px}
+.ghead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:16px;border-bottom:2px solid var(--ink);padding-bottom:10px}
+.ghead h3{font-size:22px}
+.ghead p{color:var(--mute);font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.card p{color:var(--mute);font-size:15px;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--mute)}
+.tags span{border:1px solid var(--line);border-radius:3px;padding:1px 7px}
+.links{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;font-weight:500}
+.links a{text-decoration:none;border-bottom:1px solid var(--acc);padding:6px 0}
+.links em{font-style:normal;color:var(--mute);font-weight:400;padding:6px 0}
+/* docs */
+.docs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,4vw,56px)}
+.docs ol{list-style:none;margin:0;padding:0;columns:2 260px;column-gap:28px}
+.docs li{break-inside:avoid;padding:12px 0;border-top:1px solid var(--line)}
+.docs li b{font-weight:500;display:block}
+.docs li span{font-size:14px;color:var(--mute)}
+@media(max-width:860px){.docs{grid-template-columns:minmax(0,1fr)}}
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px}
+.meter{margin:10px 0}
+.meter div{display:flex;justify-content:space-between;font-size:15px}
+.meter i{display:block;height:6px;background:var(--line);border-radius:3px;margin-top:5px;overflow:hidden}
+.meter i b{display:block;height:100%;background:var(--ink)}
+.meter i b.a{background:var(--acc)}
+.plain{margin:0;padding:0;list-style:none}
+.plain li{padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.plain li small{display:block;color:var(--mute);font-size:13px}
+/* contact */
+footer{background:var(--deep);color:var(--on-deep)}
+footer h2{color:var(--on-deep);max-width:18ch}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{border-top:1px solid #3a3d42;padding:12px 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer li span{color:#9a9fa7}
+footer a{text-decoration:none;border-bottom:1px solid var(--acc)}
+footer .copy{background:none;border:1px solid #5a5e65;color:#ecedef;border-radius:4px;min-height:32px;padding:0 10px;font:inherit;font-size:13px;cursor:pointer}
+footer .end{grid-column:1/-1;font-size:13px;color:#9a9fa7;padding-top:24px}
+@media(max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pulse{animation:none!important}}
+.pulse{animation:p 2.4s ease-in-out infinite}
+@keyframes p{50%{opacity:.35}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Nurul Nyi Qoniah</b><div class="scroll"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#docs">Documentation</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></div></nav>
+
+<header class="band hero"><div class="wrap">
+  <div>
+    <h1>Nurul Nyi Qoniah</h1>
+    <p class="role">ERP functional consultant <span>·</span> data analyst at heart</p>
+    <p class="lead">I implement Odoo end to end — from requirement gathering and configuration to data migration, training and go-live support — and I bring a data background from Telkomsel, BPS and APRIL to make every business process measurable. Based in Pekanbaru, Indonesia.</p>
+    <div class="ctas"><a class="btn p" href="#contact">Get in touch</a><a class="btn" href="https://github.com/nurqoneah">GitHub</a><a class="btn" href="https://www.linkedin.com/in/nurul-nyi-qoniah/">LinkedIn</a></div>
+    <div class="facts">
+      <div><strong>3.84</strong>GPA, Universitas Riau</div>
+      <div><strong>25</strong>ML students mentored</div>
+      <div><strong>39</strong>public repositories</div>
+    </div>
+  </div>
+  <div class="panel" aria-label="Illustration of an Odoo business flow from sales order to accounting">
+    <svg viewBox="0 0 560 470" role="img">
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2e33"/><stop offset="1" stop-color="#16181b"/></linearGradient>
+        <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9dbdf"/></linearGradient>
+      </defs>
+      <ellipse cx="290" cy="446" rx="250" ry="14" fill="#000" opacity=".13"/>
+      <rect x="30" y="20" width="510" height="420" rx="18" fill="url(#g1)"/>
+      <rect x="30" y="20" width="510" height="3" rx="1.5" fill="#4a4e55"/>
+      <circle cx="58" cy="46" r="5" fill="#ff4f00" class="pulse"/>
+      <text x="72" y="51" fill="#9a9fa7" font-family="Geist,sans-serif" font-size="14">Odoo · order-to-cash, live</text>
+      <!-- modules -->
+      <g font-family="Geist,sans-serif">
+        <g transform="translate(60 80)"><rect width="190" height="96" rx="10" fill="url(#g2)"/><rect y="88" width="190" height="8" rx="4" fill="#b9bcc2"/><text x="16" y="32" font-size="17" font-weight="600" fill="#0f1012">Sales order</text><text x="16" y="56" font-size="13" fill="#5b5f66">SO/2026/0418</text><rect x="16" y="66" width="70" height="8" rx="4" fill="#ff4f00"/></g>
+        <g transform="translate(320 80)"><rect width="190" height="96" rx="10" fill="url(#g2)"/><rect y="88" width="190" height="8" rx="4" fill="#b9bcc2"/><text x="16" y="32" font-size="17" font-weight="600" fill="#0f1012">Inventory</text><text x="16" y="56" font-size="13" fill="#5b5f66">Delivery · 3 cartons</text><g fill="#0f1012"><rect x="128" y="50" width="20" height="18" rx="2"/><rect x="150" y="50" width="20" height="18" rx="2"/><rect x="139" y="30" width="20" height="18" rx="2"/></g></g>
+        <g transform="translate(320 250)"><rect width="190" height="96" rx="10" fill="url(#g2)"/><rect y="88" width="190" height="8" rx="4" fill="#b9bcc2"/><text x="16" y="32" font-size="17" font-weight="600" fill="#0f1012">Purchase</text><text x="16" y="56" font-size="13" fill="#5b5f66">Reorder rule · RFQ</text><path d="M130 62h44M130 52h30M130 42h38" stroke="#0f1012" stroke-width="5" stroke-linecap="round"/></g>
+        <g transform="translate(60 250)"><rect width="190" height="96" rx="10" fill="url(#g2)"/><rect y="88" width="190" height="8" rx="4" fill="#b9bcc2"/><text x="16" y="32" font-size="17" font-weight="600" fill="#0f1012">Accounting</text><text x="16" y="56" font-size="13" fill="#5b5f66">Journal · month-end</text><g fill="#0f1012"><rect x="128" y="56" width="10" height="14"/><rect x="142" y="44" width="10" height="26"/><rect x="156" y="34" width="10" height="36" fill="#ff4f00"/></g></g>
+      </g>
+      <g stroke="#ff4f00" stroke-width="3" fill="none" stroke-linecap="round">
+        <path d="M255 128h60"/><path d="M308 121l8 7-8 7"/>
+        <path d="M415 182v62"/><path d="M408 237l7 8 7-8"/>
+        <path d="M315 298h-60"/><path d="M262 291l-8 7 8 7"/>
+        <path d="M155 245v-62" stroke-dasharray="4 7"/>
+      </g>
+      <!-- data strip -->
+      <g transform="translate(60 372)" font-family="Geist,sans-serif">
+        <text y="4" font-size="13" fill="#9a9fa7">Data migration · validated in Excel</text>
+        <g transform="translate(0 16)">
+          <rect width="450" height="34" rx="6" fill="#0f1012" stroke="#3a3d42"/>
+          <g fill="#3a3d42"><rect x="12" y="13" width="60" height="8" rx="4"/><rect x="84" y="13" width="110" height="8" rx="4"/><rect x="206" y="13" width="70" height="8" rx="4"/><rect x="288" y="13" width="90" height="8" rx="4"/></g>
+          <circle cx="425" cy="17" r="9" fill="#ff4f00"/><path d="M420 17l4 4 6-8" stroke="#0f1012" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+</div></header>
+
+<section class="band scale" aria-labelledby="tl"><div class="wrap">
+  <h2 id="tl">Five years, from lab to client site</h2>
+  <div class="track">
+    <div class="years" id="years" aria-hidden="true"></div>
+    <div class="rows" id="rows"></div>
+    <div class="list-tl" id="listtl"></div>
+  </div>
+  <p class="note">Scale runs from August 2021 to December 2026.</p>
+</div></section>
+
+<section class="band" id="work"><div class="wrap">
+  <h2>Where I work now</h2>
+  <div class="xp">
+    <div class="cur">
+      <p class="when">Jul 2025 – present · Pekanbaru</p>
+      <h3>ERP Functional Consultant</h3>
+      <p style="color:var(--mute)">PT Digital Decision Indonesia (Digision)</p>
+      <ul>
+        <li>Lead end-to-end Odoo implementations: requirement gathering, configuration, customisation and deployment.</li>
+        <li>Fit the system to each client's sales, inventory, procurement and manufacturing processes.</li>
+        <li>Run data migration, import/export and validation in Excel.</li>
+        <li>Deliver user training, SOPs and post-go-live support, with tight follow-up on timelines.</li>
+      </ul>
+      <div class="flow" aria-label="Typical implementation flow"><span>Requirements</span><i>→</i><span>Configure</span><i>→</i><span>Customise</span><i>→</i><span>Migrate data</span><i>→</i><span>Train</span><i>→</i><span>Go-live</span></div>
+    </div>
+    <div class="past" id="past"></div>
+  </div>
+</div></section>
+
+<section class="band" id="projects" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap">
+  <h2>Selected projects</h2>
+  <div class="groups" id="groups"></div>
+</div></section>
+
+<section class="band" id="docs"><div class="wrap docs">
+  <div>
+    <h2>Documentation that people actually use</h2>
+    <p class="lead" style="color:var(--mute)">A big part of an implementation is making the system understandable. These are guides, SOPs and audits I wrote for client projects in 2026. They are client-confidential, so only the subject is listed here.</p>
+  </div>
+  <ol id="doclist"></ol>
+</div></section>
+
+<section class="band" id="skills" style="border-top:1px solid var(--line)"><div class="wrap">
+  <h2>Skills, certificates and recognition</h2>
+  <div class="skills">
+    <div><h3>Hard skills</h3><div id="meters"></div><p style="font-size:13px;color:var(--mute);margin-top:8px">Bars show where I spend my working time, not a self-rating.</p></div>
+    <div><h3 style="margin-bottom:10px">Achievements</h3><ul class="plain" id="ach"></ul></div>
+    <div><h3 style="margin-bottom:10px">Certificates and education</h3><ul class="plain" id="cert"></ul></div>
+  </div>
+</div></section>
+
+<footer class="band" id="contact"><div class="wrap">
+  <h2>Implementing Odoo or need data made useful? Let's talk.</h2>
+  <ul>
+    <li><span>Email</span><span><a href="mailto:nurulqoniah313@gmail.com">nurulqoniah313@gmail.com</a> <button class="copy" id="cp" type="button">Copy</button></span></li>
+    <li><span>Phone / WhatsApp</span><a href="https://wa.me/6285272726519">+62 852-7272-6519</a></li>
+    <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/nurul-nyi-qoniah/">in/nurul-nyi-qoniah</a></li>
+    <li><span>GitHub</span><a href="https://github.com/nurqoneah">github.com/nurqoneah</a></li>
+    <li><span>Location</span>Pekanbaru, Riau, Indonesia</li>
+  </ul>
+  <p class="end">© 2026 Nurul Nyi Qoniah</p>
+</div></footer>
+
+<script>
+{
+const S=2021+7/12,E=2027,pct=y=>((y-S)/(E-S)*100);
+const ym=(y,m)=>y+(m-1)/12;
+const tl=[
+ {t:"Bachelor, Universitas Riau",a:ym(2021,8),b:ym(2025,3),c:"edu",d:"Aug 2021 – Mar 2025"},
+ {s:"Robotic Club",t:"Robotic Club secretary",a:ym(2023,2),b:ym(2024,2),d:"Feb 2023 – Feb 2024"},
+ {s:"APRIL",t:"APRIL · data science intern",a:ym(2023,9),b:ym(2023,12.9),d:"Sep – Dec 2023"},
+ {s:"BPS",t:"BPS · data analyst intern",a:ym(2024,3),b:ym(2024,7.9),d:"Mar – Jul 2024"},
+ {s:"UNRI lab",t:"UNRI · database assistant",a:ym(2024,2),b:ym(2024,7.9),d:"Feb – Jul 2024"},
+ {s:"Telkomsel",t:"Telkomsel · data analyst intern",a:ym(2024,9),b:ym(2025,1.9),d:"Sep 2024 – Jan 2025"},
+ {s:"DBS mentor",t:"DBS Coding Camp · ML mentor",a:ym(2025,1),b:ym(2025,6.9),d:"Jan – Jun 2025"},
+ {t:"Digision · ERP consultant",a:ym(2025,7),b:ym(2026,12.4),c:"now",d:"Jul 2025 – present"}
+];
+document.getElementById('years').innerHTML=[2022,2023,2024,2025,2026].map(y=>`<span style="left:${pct(y)}%">${y}</span>`).join('');
+const lanes=[[0],[1,4,6],[2,3,5,7]];
+document.getElementById('rows').innerHTML=lanes.map(l=>'<div class="row">'+l.map(i=>{const e=tl[i];return `<div class="bar ${e.c||''}" title="${e.t} · ${e.d}" style="left:${pct(e.a)}%;width:${pct(e.b)-pct(e.a)}%">${e.s||e.t}</div>`}).join('')+'</div>').join('');
+document.getElementById('listtl').innerHTML=tl.slice().reverse().map(e=>`<div class="${e.c||''}">${e.t}<small>${e.d}</small></div>`).join('');
+
+const past=[
+ ["Jan – Jun 2025","Machine Learning Mentor","Coding Camp powered by DBS Foundation","Mentored 25 students through intermediate machine learning and co-delivered the material."],
+ ["Sep 2024 – Jan 2025","Data Analyst Intern","Telkomsel","Built automated reporting, analysed large operational datasets and a Telegram bot that routes technicians to the nearest task."],
+ ["Mar – Jul 2024","Data Analyst Intern","Badan Pusat Statistik, Riau","Built interactive dashboards and geospatial visualisations for regional statistics."],
+ ["Feb – Jul 2024","Database Assistant Coordinator","Universitas Riau","Ran database and SQL lab sessions and coordinated workshops."],
+ ["Sep – Dec 2023","Data Science Intern","APRIL","Collected, cleaned and annotated field data for model development."]
+];
+document.getElementById('past').innerHTML=past.map(p=>`<article><span class="d">${p[0]}</span><div><h3>${p[1]}</h3><span style="font-size:15px">${p[2]}</span><p>${p[3]}</p></div></article>`).join('');
+
+const gh=n=>'https://github.com/nurqoneah/'+n;
+const groups=[
+ {h:"ERP and business systems",s:"Odoo modules and full business apps",items:[
+  {t:"ERP App",d:"An Odoo-inspired ERP built from scratch: Base, Contacts, Product, Inventory, Sales, Purchase and POS modules with an extensible app architecture.",k:["Laravel","React","PostgreSQL"],l:[["Code",gh("erp-app")]]},
+  {t:"POS multi-UoM for Odoo",d:"Odoo addon that lets the point of sale sell one product in several units of measure.",k:["Odoo","Python"],l:[["Code",gh("odoo-ak")]]},
+  {t:"POS receipt designer",d:"Odoo module that gives users full control over the look of their POS receipts.",k:["Odoo","QWeb"],l:[["Private repository"]]},
+  {t:"BeeLearn",d:"Operations system for a private tutoring business: students, tutors, session logbooks with approval, monthly invoices and tutor fees.",k:["TypeScript","Vercel"],l:[["Live site","https://beelearn-self.vercel.app"]]}
+ ]},
+ {h:"Data and machine learning",s:"Analysis, dashboards and models",items:[
+  {t:"LexisAI",d:"AI legal assistant built for the Falcon AI Hackathon by lablab.ai.",k:["LLM","Falcon","Web"],l:[["Live site","https://lexisai.vercel.app"],["Code",gh("falcon-ai-hackathon")]]},
+  {t:"Technician task-routing bot",d:"Telegram bot that reads tasks from Google Sheets, ranks them by travel time and draws the route on a map.",k:["Python","geopy","OSMnx"],l:[["Code",gh("Tele_Bot_Teknisi_Tsel")]]},
+  {t:"BPS Riau data dashboard",d:"Dynamic dashboard for Riau province statistics, plus geospatial maps down to sub-district level.",k:["Python","Dashboard","GIS"],l:[["Dashboard",gh("visualisasi-data-bps")],["Maps",gh("geos-visualisasi")]]},
+  {t:"Sentiment analysis app",d:"Flask web app that classifies text sentiment with a transformer model; also applied to YouTube and app-store reviews.",k:["Flask","Transformers","NLP"],l:[["Code",gh("sentimen-analysis")],["App reviews",gh("sentiment-analysis-mytelkomsel-apk")]]},
+  {t:"Student dropout prediction",d:"Predicts student status and adds a monitoring dashboard for an education institute.",k:["scikit-learn","Dashboard"],l:[["Code",gh("student-dashboard-and-predict")]]},
+  {t:"Online gambling transaction analysis",d:"Finds patterns that separate gambling-related transactions from normal ones.",k:["Fraud analytics","EDA"],l:[["Code",gh("fraud-data-analytics")]]},
+  {t:"House price prediction",d:"Compares K-Nearest Neighbour, Random Forest and AdaBoost on housing data.",k:["Regression","Python"],l:[["Code",gh("Predictive-Analysis-Housing")]]}
+ ]},
+ {h:"Built for fun",s:"Side projects and content pipelines",items:[
+  {t:"Habiskan Uang Koruptor",d:"Satirical shopping game: spend the state losses from Indonesian corruption cases on fried snacks, schools and MRT lines.",k:["HTML","Game"],l:[["Play",'https://nurqoneah.github.io/habiskan-uang-koruptor/'],["Code",gh("habiskan-uang-koruptor")]]},
+  {t:"Ngomongin Sejarah",d:"History told casually: scripts, Indonesian text-to-speech narration and a 9:16 Shorts generator with animated maps.",k:["Python","TTS","Video"],l:[["Code",gh("ngomongin-sejarah")]]},
+  {t:"Curious Why",d:"Automated pipeline for daily English science Shorts, with its own home page.",k:["Python","Automation"],l:[["Site code",gh("curious-why-site")]]},
+  {t:"Pempek Cek Boya",d:"Website for a local pempek food business.",k:["JavaScript","Vercel"],l:[["Live site","https://pempek-cek-boya.vercel.app"],["Code",gh("Pempek-Cek-Boya")]]}
+ ]}
+];
+document.getElementById('groups').innerHTML=groups.map(g=>`<div><div class="ghead"><h3>${g.h}</h3><p>${g.s}</p></div><div class="cards">${g.items.map(i=>`<article class="card"><h3>${i.t}</h3><p>${i.d}</p><div class="tags">${i.k.map(k=>`<span>${k}</span>`).join('')}</div><div class="links">${i.l.map(x=>x[1]?`<a href="${x[1]}">${x[0]} ↗</a>`:`<em>${x[0]}</em>`).join('')}</div></article>`).join('')}</div></div>`).join('');
+
+const docs=[
+ ["Month-end closing SOP","Finance in Odoo, step by step"],
+ ["Account journey and journal mapping","How every transaction lands in the ledger"],
+ ["Purchase, inventory and branch transfer SOP","Supply chain flows across branches"],
+ ["Fixed asset reconciliation","Legacy register versus Odoo"],
+ ["Inventory accounting and opening balance audit","Checks before go-live"],
+ ["HR process audit","From manpower request to offboarding"],
+ ["Owner dashboard reading guide","What each number means for decisions"],
+ ["Budgeting in Odoo","Company and division budgets"],
+ ["Connecting Shopee to Odoo","Marketplace integration tutorial"],
+ ["Asset purchase flow","From request to capitalised asset"],
+ ["HR module testing guide","Test scenarios for user acceptance"],
+ ["Gap review: finance, purchase and inventory tickets","What Odoo covers versus what still needs work"]
+];
+document.getElementById('doclist').innerHTML=docs.map(d=>`<li><b>${d[0]}</b><span>${d[1]}</span></li>`).join('');
+
+const sk=[["Odoo ERP implementation and customisation",95,1],["Business process analysis",85],["Inventory and order management",85],["Excel: pivots, lookups, data processing",80],["Python, SQL and data visualisation",70],["Machine learning",55]];
+document.getElementById('meters').innerHTML=sk.map(s=>`<div class="meter"><div><span>${s[0]}</span></div><i><b class="${s[2]?'a':''}" style="width:${s[1]}%"></b></i></div>`).join('');
+const ach=[["3rd place, Indonesian Robot Contest","Regional round"],["Distinction graduate","Bangkit Academy"],["Distinction graduate, Engineering","Universitas Riau graduation"],["Riau Province Scholarship","Recipient"],["Hackathons","BI & FEKDI, Satria Data Big Data Challenge, Falcon AI by lablab.ai"]];
+const cert=[["TensorFlow Developer Certificate","Google"],["Google Data Analytics Certificate","Google"],["Bachelor's degree, GPA 3.84 / 4.00","Universitas Riau, 2021 – 2025"]];
+const li=a=>a.map(x=>`<li>${x[0]}<small>${x[1]}</small></li>`).join('');
+document.getElementById('ach').innerHTML=li(ach);
+document.getElementById('cert').innerHTML=li(cert);
+
+const cp=document.getElementById('cp');
+cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('nurulqoniah313@gmail.com');cp.textContent='Copied'}catch(e){cp.textContent='Select and copy'}setTimeout(()=>cp.textContent='Copy',2000)});
+}
+</script>
+</body>
+</html>
