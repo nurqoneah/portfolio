@@ -247,14 +247,16 @@ const tl=[
  {s:"UNRI lab",t:"UNRI · database assistant",a:ym(2024,2),b:ym(2024,7.9),d:"Feb – Jul 2024"},
  {s:"Telkomsel",t:"Telkomsel · data analyst intern",a:ym(2024,9),b:ym(2025,1.9),d:"Sep 2024 – Jan 2025"},
  {s:"DBS mentor",t:"DBS Coding Camp · ML mentor",a:ym(2025,1),b:ym(2025,6.9),d:"Jan – Jun 2025"},
+ {s:"BeeLearn founder",t:"BeeLearn · founder",a:ym(2026,1),b:ym(2026,12.4),d:"2026 – present"},
  {t:"Digision · ERP consultant",a:ym(2025,7),b:ym(2026,12.4),c:"now",d:"Jul 2025 – present"}
 ];
 document.getElementById('years').innerHTML=[2022,2023,2024,2025,2026].map(y=>`<span style="left:${pct(y)}%">${y}</span>`).join('');
-const lanes=[[0],[1,4,6],[2,3,5,7]];
+const lanes=[[0],[1,4,6,7],[2,3,5,8]];
 document.getElementById('rows').innerHTML=lanes.map(l=>'<div class="row">'+l.map(i=>{const e=tl[i];return `<div class="bar ${e.c||''}" title="${e.t} · ${e.d}" style="left:${pct(e.a)}%;width:${pct(e.b)-pct(e.a)}%">${e.s||e.t}</div>`}).join('')+'</div>').join('');
 document.getElementById('listtl').innerHTML=tl.slice().reverse().map(e=>`<div class="${e.c||''}">${e.t}<small>${e.d}</small></div>`).join('');
 
 const past=[
+ ["2026 – present","Founder","BeeLearn","Run my own private tutoring business and built its operations system: students, tutors, session logbooks with approval, monthly invoices and tutor fees."],
  ["Jan – Jun 2025","Machine Learning Mentor","Coding Camp powered by DBS Foundation","Mentored 25 students through intermediate machine learning and co-delivered the material."],
  ["Sep 2024 – Jan 2025","Data Analyst Intern","Telkomsel","Built automated reporting, analysed large operational datasets and a Telegram bot that routes technicians to the nearest task."],
  ["Mar – Jul 2024","Data Analyst Intern","Badan Pusat Statistik, Riau","Built interactive dashboards and geospatial visualisations for regional statistics."],
@@ -269,7 +271,7 @@ const groups=[
   {t:"ERP App",d:"An Odoo-inspired ERP built from scratch: Base, Contacts, Product, Inventory, Sales, Purchase and POS modules with an extensible app architecture.",k:["Laravel","React","PostgreSQL"],l:[["Code",gh("erp-app")]]},
   {t:"POS multi-UoM for Odoo",d:"Odoo addon that lets the point of sale sell one product in several units of measure.",k:["Odoo","Python"],l:[["Code",gh("odoo-ak")]]},
   {t:"POS receipt designer",d:"Odoo module that gives users full control over the look of their POS receipts.",k:["Odoo","QWeb"],l:[["Private repository"]]},
-  {t:"BeeLearn",d:"Operations system for a private tutoring business: students, tutors, session logbooks with approval, monthly invoices and tutor fees.",k:["TypeScript","Vercel"],l:[["Live site","https://beelearn-self.vercel.app"]]}
+  {t:"BeeLearn",d:"Operations system for my own private tutoring business: students, tutors, session logbooks with approval, monthly invoices and tutor fees.",k:["TypeScript","Vercel"],l:[["Live site","https://beelearn-self.vercel.app"]]}
  ]},
  {h:"Data and machine learning",s:"Analysis, dashboards and models",items:[
   {t:"LexisAI",d:"AI legal assistant built for the Falcon AI Hackathon by lablab.ai.",k:["LLM","Falcon","Web"],l:[["Live site","https://lexisai.vercel.app"],["Code",gh("falcon-ai-hackathon")]]},
