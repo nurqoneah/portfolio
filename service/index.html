@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jasa pembuatan website</title>
+<meta name="description" content="Jasa pembuatan landing page, company profile, toko online, dashboard, sistem bisnis dan ERP/Odoo di Pekanbaru. Landing page jadi 1–3 hari. Konsultasi via WhatsApp.">
+<meta property="og:title" content="Jasa pembuatan website & sistem usaha — Nurul Nyi Qoniah">
+<meta property="og:description" content="Landing page, toko online, dashboard dan ERP/Odoo. Landing page jadi 1–3 hari.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#f7f7f8,#1d1f22);--ink:light-dark(#0f1012,#ecedef);--mute:light-dark(#4f535a,#a3a8b0);--line:light-dark(#c9ccd1,#2e3136);--acc:#ff4f00;--deep:#0f1012}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.02em}
+h1{font-size:clamp(40px,6.4vw,76px);font-weight:800}
+h2{font-size:clamp(30px,4vw,46px);font-weight:700;margin-bottom:28px}
+h3{font-size:21px;font-weight:700;line-height:1.2}
+p{margin:0}
+.band{padding:clamp(44px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);max-width:none}
+nav b{margin-right:auto;font-weight:600;display:flex;align-items:center;gap:10px}
+nav b i{width:11px;height:11px;border-radius:50%;background:var(--acc)}
+nav .links{display:flex;gap:18px}
+nav .links a{text-decoration:none;color:var(--mute);padding:10px 0}
+@media(max-width:700px){nav .links{display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid var(--ink)}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.s{min-height:42px;padding:0 16px;font-size:15px}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,60px);align-items:center}
+.hero .who{display:flex;align-items:center;gap:10px;color:var(--mute);font-weight:500;margin-bottom:22px}
+.hero .lead{font-size:19px;color:var(--mute);margin:24px 0 30px;max-width:46ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;font-size:15px;font-weight:500}
+.chips span{border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;background:var(--panel)}
+.chips span b{color:var(--acc)}
+.art svg{width:100%;height:auto;display:block}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
+.svc article{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.svc article p{color:var(--mute);font-size:16px}
+.svc ul{margin:4px 0 0;padding-left:18px;color:var(--mute);font-size:15px}
+.svc .ico{width:44px;height:44px;border-radius:10px;background:var(--deep);display:grid;place-items:center}
+.svc .ico svg{width:24px;height:24px}
+.svc article.big{background:var(--deep);color:#ecedef;border-color:var(--deep)}
+.svc article.big p,.svc article.big ul{color:#a3a8b0}
+.svc article.big .ico{background:var(--acc)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s}
+.steps div{border-top:3px solid var(--ink);padding:18px 22px 0 0;position:relative}
+.steps div:first-child{border-color:var(--acc)}
+.steps div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:700;margin-bottom:14px}
+.steps div:first-child::before{background:var(--acc);color:#fff}
+.steps p{color:var(--mute);font-size:16px;margin-top:6px}
+@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:28px}}
+@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}}
+.work{background:var(--deep);color:#ecedef}
+.work h2{color:#ecedef}
+.wk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px}
+.wk article{border:1px solid #33363b;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:8px;background:#17191c}
+.wk article p{color:#a3a8b0;font-size:16px;flex:1}
+.wk .tag{font-size:14px;color:var(--acc);font-weight:600}
+.wk a{text-decoration:none;font-weight:600;border-bottom:2px solid var(--acc);align-self:flex-start;padding:6px 0}
+.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,4vw,60px)}
+.why ul{list-style:none;margin:0;padding:0}
+.why li{padding:16px 0;border-top:1px solid var(--line)}
+.why li b{display:block;font-size:19px}
+.why li span{color:var(--mute);font-size:16px}
+@media(max-width:860px){.why{grid-template-columns:minmax(0,1fr)}}
+details{border-top:1px solid var(--line);padding:4px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;font-size:18px;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:44px;align-items:center}
+summary::after{content:"+";color:var(--acc);font-size:26px;font-weight:500}
+details[open] summary::after{content:"–"}
+details p{color:var(--mute);padding:0 0 16px;max-width:70ch}
+.faq{max-width:860px}
+footer{background:var(--acc);color:#fff}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}
+footer h2{color:#fff;margin:0}
+footer p{margin-top:14px;font-size:18px;opacity:.92}
+footer .btn{background:#0f1012;border-color:#0f1012;color:#fff;min-height:60px;font-size:19px;width:100%}
+footer .meta{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 28px;font-size:15px;border-top:1px solid rgba(255,255,255,.35);padding-top:20px;margin-top:8px}
+footer .meta a{text-decoration:none;border-bottom:1px solid #fff}
+@media(max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+.wa-float{position:fixed;right:16px;bottom:16px;z-index:9;width:58px;height:58px;border-radius:50%;background:#0f1012;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.wa-float svg{width:30px;height:30px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b><i></i>Nurul · Jasa Website</b><div class="links"><a href="#layanan">Layanan</a><a href="#proses">Proses</a><a href="#hasil">Hasil kerja</a><a href="#faq">FAQ</a></div><a class="btn p s wa" href="#">Chat WhatsApp</a></div></nav>
+
+<header class="band hero"><div class="wrap">
+  <div>
+    <p class="who">Nurul Nyi Qoniah · ERP consultant & web developer, Pekanbaru</p>
+    <h1>Website dan sistem yang bikin usahamu lebih rapi.</h1>
+    <p class="lead">Dari landing page yang langsung terhubung ke WhatsApp, sampai sistem stok, tagihan dan ERP. Dikerjakan oleh konsultan ERP yang paham alur bisnis, bukan cuma tampilan.</p>
+    <div class="cta"><a class="btn p wa" href="#">Konsultasi via WhatsApp</a><a class="btn" href="#hasil">Lihat hasil kerja</a></div>
+    <div class="chips"><span>Landing page jadi <b>1–3 hari</b></span><span>Harga sesuai kebutuhan</span><span>Bisa online di domainmu sendiri</span></div>
+  </div>
+  <div class="art" aria-hidden="true">
+    <svg viewBox="0 0 600 520">
+      <defs>
+        <linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2e33"/><stop offset="1" stop-color="#16181b"/></linearGradient>
+        <linearGradient id="hero" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a3d"/><stop offset="1" stop-color="#ff4f00"/></linearGradient>
+      </defs>
+      <ellipse cx="320" cy="500" rx="270" ry="14" fill="#000" opacity=".12"/>
+      <rect x="70" y="30" width="520" height="340" rx="18" fill="url(#sh)"/>
+      <rect x="86" y="46" width="488" height="308" rx="8" fill="#f7f7f8"/>
+      <rect x="86" y="46" width="110" height="308" fill="#0f1012"/>
+      <g fill="#3a3d42"><rect x="100" y="70" width="64" height="10" rx="5" fill="#ff4f00"/><rect x="100" y="100" width="78" height="8" rx="4"/><rect x="100" y="122" width="58" height="8" rx="4"/><rect x="100" y="144" width="70" height="8" rx="4"/><rect x="100" y="166" width="52" height="8" rx="4"/></g>
+      <g font-family="Geist,sans-serif">
+        <text x="214" y="80" font-size="16" font-weight="700" fill="#0f1012">Penjualan bulan ini</text>
+        <g transform="translate(214 96)"><rect width="104" height="60" rx="8" fill="#fff" stroke="#d6d8dc"/><text x="12" y="24" font-size="12" fill="#5b5f66">Pesanan</text><text x="12" y="47" font-size="19" font-weight="700" fill="#0f1012">128</text></g>
+        <g transform="translate(328 96)"><rect width="104" height="60" rx="8" fill="#fff" stroke="#d6d8dc"/><text x="12" y="24" font-size="12" fill="#5b5f66">Stok aman</text><text x="12" y="47" font-size="19" font-weight="700" fill="#0f1012">94%</text></g>
+        <g transform="translate(442 96)"><rect width="116" height="60" rx="8" fill="#0f1012"/><text x="12" y="24" font-size="12" fill="#a3a8b0">Tagihan lunas</text><text x="12" y="47" font-size="19" font-weight="700" fill="#ff4f00">36</text></g>
+      </g>
+      <g transform="translate(214 172)"><rect width="344" height="164" rx="8" fill="#fff" stroke="#d6d8dc"/><g fill="#c9ccd1"><rect x="22" y="106" width="28" height="38" rx="3"/><rect x="64" y="88" width="28" height="56" rx="3"/><rect x="106" y="98" width="28" height="46" rx="3"/><rect x="148" y="66" width="28" height="78" rx="3"/><rect x="190" y="76" width="28" height="68" rx="3"/><rect x="232" y="50" width="28" height="94" rx="3"/></g><rect x="274" y="26" width="28" height="118" rx="3" fill="#ff4f00"/></g>
+      <path d="M40 370h580l-30 24H70z" fill="#b9bcc2"/><rect x="40" y="368" width="580" height="6" rx="3" fill="#d6d8dc"/>
+      <g transform="translate(0 170)">
+        <rect width="190" height="330" rx="28" fill="#0f1012"/><rect x="10" y="10" width="170" height="310" rx="20" fill="#fff"/><rect x="70" y="18" width="50" height="8" rx="4" fill="#0f1012"/>
+        <rect x="22" y="40" width="146" height="96" rx="10" fill="url(#hero)"/>
+        <rect x="104" y="84" width="46" height="26" rx="4" fill="#fff"/><rect x="110" y="66" width="34" height="20" rx="4" fill="#ffe2d3"/><rect x="125" y="54" width="4" height="12" rx="2" fill="#fff"/>
+        <g font-family="Geist,sans-serif">
+          <text x="34" y="66" font-size="13" font-weight="700" fill="#fff">Toko Kue</text><text x="34" y="82" font-size="13" font-weight="700" fill="#fff">Bunda</text>
+          <rect x="22" y="148" width="68" height="66" rx="8" fill="#f0f1f3"/><rect x="100" y="148" width="68" height="66" rx="8" fill="#f0f1f3"/>
+          <circle cx="56" cy="174" r="14" fill="#e8b27a"/><circle cx="134" cy="174" r="14" fill="#7a4a2a"/>
+          <text x="30" y="206" font-size="10" fill="#0f1012">Rp 25.000</text><text x="108" y="206" font-size="10" fill="#0f1012">Rp 30.000</text>
+          <rect x="22" y="228" width="146" height="34" rx="17" fill="#0f1012"/><text x="95" y="250" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">Pesan via WhatsApp</text>
+          <rect x="22" y="274" width="100" height="8" rx="4" fill="#d6d8dc"/><rect x="22" y="290" width="70" height="8" rx="4" fill="#d6d8dc"/>
+        </g>
+      </g>
+    </svg>
+    <p style="font-size:13px;color:var(--mute);margin-top:6px">Ilustrasi contoh tampilan</p>
+  </div>
+</div></header>
+
+<section class="band" id="layanan" style="border-top:1px solid var(--line)"><div class="wrap">
+  <h2>Yang bisa saya buatkan</h2>
+  <div class="svc" id="svc"></div>
+</div></section>
+
+<section class="band" id="proses" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap">
+  <h2>Prosesnya sederhana</h2>
+  <div class="steps">
+    <div><h3>Ngobrol dulu</h3><p>Ceritakan usaha dan kebutuhanmu lewat WhatsApp. Saya bantu tentukan website atau sistem yang pas.</p></div>
+    <div><h3>Penawaran</h3><p>Kamu dapat rincian pekerjaan, waktu pengerjaan dan harga sebelum mulai.</p></div>
+    <div><h3>Dikerjakan & direvisi</h3><p>Saya kirim progres untuk kamu cek dan revisi sampai sesuai.</p></div>
+    <div><h3>Online & diajari</h3><p>Website dipasang online, dan kamu diajari cara memakainya.</p></div>
+  </div>
+</div></section>
+
+<section class="band work" id="hasil"><div class="wrap">
+  <h2>Hasil kerja yang bisa kamu buka</h2>
+  <div class="wk" id="wk"></div>
+</div></section>
+
+<section class="band"><div class="wrap why">
+  <div><h2>Kenapa saya?</h2><p style="color:var(--mute)">Website bagus belum tentu membantu usaha. Saya bekerja sehari-hari sebagai konsultan ERP, jadi yang saya bangun selalu berangkat dari cara usahamu berjalan.</p></div>
+  <ul>
+    <li><b>Paham alur bisnis</b><span>Penjualan, stok, pembelian sampai akuntansi — pengalaman implementasi Odoo untuk klien perusahaan.</span></li>
+    <li><b>Bisa sampai ke sistem, bukan cuma tampilan</b><span>Dari landing page sampai dashboard dan sistem operasional seperti BeeLearn.</span></li>
+    <li><b>Latar belakang data</b><span>Pernah menjadi data analyst di Telkomsel dan BPS, jadi laporan dan dashboard dibuat supaya bisa dipakai mengambil keputusan.</span></li>
+    <li><b>Diajari sampai bisa</b><span>Setiap proyek ditutup dengan panduan pemakaian, seperti yang biasa saya lakukan untuk klien ERP.</span></li>
+  </ul>
+</div></section>
+
+<section class="band" id="faq" style="border-top:1px solid var(--line)"><div class="wrap faq">
+  <h2>Pertanyaan yang sering ditanya</h2>
+  <details><summary>Berapa harganya?</summary><p>Harga tergantung jenis website dan fitur yang dibutuhkan. Ceritakan kebutuhanmu lewat WhatsApp, nanti saya kirim penawaran lengkap sebelum pekerjaan dimulai.</p></details>
+  <details><summary>Berapa lama pengerjaannya?</summary><p>Landing page bisa jadi dalam 1–3 hari. Toko online, dashboard dan sistem ERP waktunya tergantung jumlah fitur, dan akan disebutkan di penawaran.</p></details>
+  <details><summary>Saya belum punya domain, bagaimana?</summary><p>Saya bantu pilih dan pasang domain sampai website bisa dibuka dengan alamat usahamu sendiri.</p></details>
+  <details><summary>Bisa revisi?</summary><p>Bisa. Selama pengerjaan, kamu dapat progres untuk dicek dan direvisi. Jumlah revisi dicantumkan di penawaran.</p></details>
+  <details><summary>Usaha saya di luar Pekanbaru, bisa?</summary><p>Bisa. Semua proses bisa dilakukan online lewat WhatsApp dan panggilan video.</p></details>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><h2>Siap punya website untuk usahamu?</h2><p>Chat dulu, gratis tanya-tanya. Saya balas secepatnya.</p></div>
+  <a class="btn wa" href="#">Chat WhatsApp <span class="num"></span></a>
+  <div class="meta"><span>Nurul Nyi Qoniah · Pekanbaru, Riau</span><a href="/">Portofolio</a><a href="mailto:nurulqoniah313@gmail.com">nurulqoniah313@gmail.com</a></div>
+</div></footer>
+
+<a class="wa-float wa" href="#" aria-label="Chat WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20.5l1.8-5.2A8.4 8.4 0 1 1 21 11.5z"/></svg></a>
+
+<script>
+{
+const WA="6287795066519";
+const MSG="Halo Kak Nurul, saya mau tanya soal pembuatan website untuk usaha saya.";
+const url="https://wa.me/"+WA+"?text="+encodeURIComponent(MSG);
+document.querySelectorAll('a.wa').forEach(a=>a.href=url);
+const n=WA.replace(/^62/,'0').replace(/(\d{4})(\d{4})(\d+)/,'$1-$2-$3');
+document.querySelectorAll('.num').forEach(s=>s.textContent='· '+n);
+
+const ic={
+ page:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 13h6M7 16h4"/>',
+ shop:'<path d="M4 7h16l-1.5 12h-13z"/><path d="M9 7a3 3 0 0 1 6 0"/>',
+ chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+ erp:'<circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M9 6h6M18 9v6M15 18H9M6 15V9"/>',
+ build:'<path d="M14 7l3-3 3 3-3 3M17 4v9a4 4 0 0 1-4 4H4"/>',
+ ai:'<rect x="5" y="7" width="14" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9 16h6"/>'
+};
+const svc=[
+ ["page","Landing page","Satu halaman yang menjelaskan usahamu dan mengarahkan pengunjung langsung ke WhatsApp.",["Cocok untuk promosi dan iklan","Jadi dalam 1–3 hari"]],
+ ["page","Company profile","Website beberapa halaman untuk memperkenalkan perusahaan, layanan dan kontak.",["Profil, layanan, galeri, kontak","Tampil rapi di HP"]],
+ ["shop","Toko online","Katalog produk dengan pemesanan lewat WhatsApp.",["Daftar produk dan harga","Tombol pesan langsung"]],
+ ["chart","Dashboard admin","Satu tempat untuk melihat penjualan, pelanggan dan laporan.",["Grafik dan rekap otomatis","Bisa diakses dari mana saja"]],
+ ["build","Sistem bisnis","Aplikasi sesuai cara kerja usahamu, seperti sistem les BeeLearn.",["Data pelanggan, jadwal, tagihan","Hak akses admin dan staf"]],
+ ["erp","ERP / Odoo","Implementasi dan kustomisasi Odoo untuk usaha yang sudah berkembang.",["Penjualan, stok, pembelian, akuntansi","Migrasi data dan pelatihan"],1]
+];
+document.getElementById('svc').innerHTML=svc.map(s=>`<article class="${s[4]?'big':''}"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic[s[0]]}</svg></div><h3>${s[1]}</h3><p>${s[2]}</p><ul>${s[3].map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+
+const wk=[
+ ["Sistem bisnis","BeeLearn","Sistem operasional les privat: data siswa dan guru, logbook mengajar, tagihan bulanan dan honor guru.","https://beelearn.id"],
+ ["Website usaha","Pempek Cek Boya","Website untuk usaha kuliner pempek.","https://pempek-cek-boya.vercel.app"],
+ ["Website AI","LexisAI","Asisten hukum berbasis AI, dibuat untuk Falcon AI Hackathon.","https://lexisai.vercel.app"],
+ ["Web interaktif","Habiskan Uang Koruptor","Game belanja satir tentang nilai kerugian negara dari kasus korupsi.","https://nurqoneah.github.io/habiskan-uang-koruptor/"]
+];
+document.getElementById('wk').innerHTML=wk.map(w=>`<article><span class="tag">${w[0]}</span><h3>${w[1]}</h3><p>${w[2]}</p><a href="${w[3]}">Buka ↗</a></article>`).join('');
+}
+</script>
+</body>
+</html>
