@@ -1,0 +1,83 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #1e1b4b; color: #1e1b4b;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
+#kanvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+#video { position: fixed; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+[hidden] { display: none !important; }
+
+.layar { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; padding: 3vh 3vw;
+  background: rgba(30, 27, 75, 0.35); backdrop-filter: blur(3px); }
+.kartu { background: #fffdf5; border: 5px solid #1e1b4b; border-radius: 32px; padding: 3.2vh 3.2vw; text-align: center;
+  box-shadow: 0 12px 0 #1e1b4b; width: min(92vw, 760px); max-height: 94vh; overflow: auto; }
+.kartu.lebar { width: min(94vw, 980px); }
+
+.judul { font-size: clamp(48px, 11vh, 120px); margin: 0; letter-spacing: 2px; font-weight: 900; color: #ff3d81;
+  text-shadow: 5px 5px 0 #1e1b4b; }
+.judul span { color: #00c2ff; }
+.judul-game { font-size: clamp(36px, 7.5vh, 84px); margin: 0.5vh 0; font-weight: 900; }
+h2 { font-size: clamp(28px, 5vh, 52px); margin: 0 0 2vh; font-weight: 900; }
+h3 { margin: 0 0 1vh; font-size: clamp(16px, 2.4vh, 24px); }
+.sub { font-size: clamp(18px, 2.8vh, 30px); margin: 1vh 0 2.5vh; font-weight: 600; }
+.kecil { font-size: clamp(13px, 1.9vh, 18px); opacity: 0.75; margin: 2vh 0 0; }
+.ronde { font-size: clamp(16px, 2.6vh, 26px); font-weight: 800; text-transform: uppercase; letter-spacing: 3px; margin: 0; color: #7c3aed; }
+
+.baris { display: flex; gap: 1.6vw; justify-content: center; align-items: center; flex-wrap: wrap; }
+.tombol { font: inherit; font-weight: 900; font-size: clamp(20px, 3.4vh, 36px); padding: 1.6vh 2.4vw; border-radius: 22px;
+  border: 4px solid #1e1b4b; background: #fff; color: #1e1b4b; cursor: pointer; box-shadow: 0 7px 0 #1e1b4b;
+  transition: transform 0.06s, box-shadow 0.06s; display: inline-flex; flex-direction: column; align-items: center; line-height: 1.15; }
+.tombol small { font-size: 0.48em; font-weight: 700; opacity: 0.85; }
+.tombol:hover { transform: translateY(-2px); box-shadow: 0 9px 0 #1e1b4b; }
+.tombol:active { transform: translateY(5px); box-shadow: 0 2px 0 #1e1b4b; }
+.tombol:focus-visible { outline: 5px solid #facc15; outline-offset: 3px; }
+.tombol.utama { background: #ff3d81; color: #fff; }
+.tombol.kedua { background: #00c2ff; color: #fff; }
+.tombol.besar { width: 100%; margin-bottom: 2vh; }
+.tombol.kecil { font-size: clamp(15px, 2.2vh, 22px); padding: 1vh 1.4vw; border-radius: 16px; box-shadow: 0 5px 0 #1e1b4b; border-width: 3px; }
+
+.uji { margin-top: 3vh; padding: 1.8vh 1.5vw; border-radius: 20px; background: #eef2ff; border: 3px dashed #6366f1; }
+.centang { font-weight: 700; font-size: clamp(15px, 2.2vh, 22px); display: inline-flex; gap: 8px; align-items: center; cursor: pointer; }
+.centang input { width: 1.3em; height: 1.3em; }
+
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4vw; margin-bottom: 2vh; }
+.kartu-game { font: inherit; border: 4px solid #1e1b4b; border-radius: 22px; padding: 1.8vh 1vw; cursor: pointer; color: #fff;
+  box-shadow: 0 7px 0 #1e1b4b; text-align: center; transition: transform 0.06s; }
+.kartu-game:hover { transform: translateY(-3px); }
+.kartu-game:focus-visible { outline: 5px solid #facc15; outline-offset: 3px; }
+.kartu-game b { display: block; font-size: clamp(20px, 3.2vh, 34px); font-weight: 900; }
+.kartu-game span { font-size: clamp(13px, 1.9vh, 19px); font-weight: 600; }
+
+ul { list-style: none; padding: 0; margin: 0 0 2.5vh; }
+li { font-size: clamp(18px, 2.9vh, 30px); font-weight: 700; padding: 0.9vh 1vw; margin: 0.8vh 0; border-radius: 14px; background: #fef3c7; }
+
+.skor-besar { display: flex; justify-content: center; gap: 4vw; margin: 2vh 0; }
+.skor-besar div { min-width: 22%; padding: 1.5vh 2vw; border-radius: 22px; border: 4px solid #1e1b4b; color: #fff; font-weight: 800;
+  font-size: clamp(16px, 2.4vh, 24px); }
+.skor-besar div b { display: block; font-size: clamp(44px, 9vh, 96px); line-height: 1; font-weight: 900; }
+.skor-besar .p1 { background: #ff3d81; }
+.skor-besar .p2 { background: #00c2ff; }
+.skor-besar .rekor { background: #7c3aed; }
+.skor-besar .menang { box-shadow: 0 0 0 7px #facc15; }
+
+table { width: 100%; border-collapse: collapse; margin: 1.5vh 0 2.5vh; font-size: clamp(16px, 2.5vh, 26px); font-weight: 700; }
+th, td { padding: 0.9vh 1vw; border-bottom: 2px solid #e5e7eb; }
+th { font-size: 0.8em; text-transform: uppercase; letter-spacing: 1px; color: #6b7280; }
+td:first-child, th:first-child { text-align: left; }
+tr.total td { border-top: 4px solid #1e1b4b; font-weight: 900; font-size: 1.15em; }
+.titik { display: inline-block; width: 0.75em; height: 0.75em; border-radius: 50%; margin-right: 0.4em; }
+
+.bawah { position: fixed; left: 0; right: 0; bottom: 2.5vh; display: flex; justify-content: center; padding: 0 2vw; }
+.pita { background: #fffdf5; border: 4px solid #1e1b4b; border-radius: 22px; box-shadow: 0 7px 0 #1e1b4b; padding: 1.4vh 1.6vw;
+  display: flex; gap: 1.4vw; align-items: center; font-size: clamp(15px, 2.3vh, 24px); }
+.pita b { display: block; font-size: 1.15em; }
+
+.putar { width: 56px; height: 56px; margin: 1vh auto 0; border: 7px solid #e5e7eb; border-top-color: #ff3d81; border-radius: 50%; animation: putar 0.9s linear infinite; }
+@keyframes putar { to { transform: rotate(360deg); } }
+
+#bantuan-uji { position: fixed; left: 12px; bottom: 10px; background: rgba(255, 253, 245, 0.92); border: 2px solid #1e1b4b; border-radius: 12px;
+  padding: 6px 12px; font-size: 13px; display: flex; gap: 14px; align-items: center; pointer-events: none; }
+#bantuan-uji i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; }
+#bantuan-uji .p1 { background: #ff3d81; }
+#bantuan-uji .p2 { background: #00c2ff; }
+
+@media (max-width: 760px) { .grid { grid-template-columns: 1fr; } .pita { flex-wrap: wrap; justify-content: center; text-align: center; } }
+@media (prefers-reduced-motion: reduce) { .tombol, .kartu-game { transition: none; } .putar { animation-duration: 2.5s; } }

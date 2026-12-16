@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gerak Ria — Adu Gerak Dua Pemain</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="kanvas"></canvas>
+<video id="video" playsinline muted></video>
+
+<section id="beranda" class="layar">
+  <div class="kartu lebar">
+    <h1 class="judul">GERAK <span>RIA</span></h1>
+    <p class="sub">Adu gerak dua pemain lewat kamera. Badanmu adalah pengendalinya!</p>
+    <div class="baris">
+      <button class="tombol utama" data-mulai="kamera" data-jumlah="2">Main 2 Pemain<small>pakai kamera</small></button>
+      <button class="tombol kedua" data-mulai="kamera" data-jumlah="1">Main 1 Pemain<small>pakai kamera</small></button>
+    </div>
+    <div class="uji">
+      <h3>Mode Uji (tanpa kamera)</h3>
+      <div class="baris">
+        <button class="tombol kecil" data-mulai="uji" data-jumlah="2">Uji 2 Pemain</button>
+        <button class="tombol kecil" data-mulai="uji" data-jumlah="1">Uji 1 Pemain</button>
+        <label class="centang"><input type="checkbox" id="cek-bot"> Bot bermain otomatis</label>
+      </div>
+    </div>
+    <p class="kecil">Tombol: <b>F</b> layar penuh · <b>M</b> suara · <b>Esc</b> kembali ke menu</p>
+  </div>
+</section>
+
+<section id="memuat" class="layar" hidden>
+  <div class="kartu"><h2 id="memuat-teks">Memuat…</h2><div class="putar"></div></div>
+</section>
+
+<section id="pesan" class="layar" hidden>
+  <div class="kartu">
+    <h2>Kamera tidak bisa dipakai</h2>
+    <p id="pesan-teks" class="sub"></p>
+    <div class="baris">
+      <button class="tombol utama" id="pesan-uji">Coba Mode Uji</button>
+      <button class="tombol kedua" id="pesan-kembali">Kembali</button>
+    </div>
+  </div>
+</section>
+
+<section id="kalibrasi" class="bawah" hidden>
+  <div class="pita">
+    <div>
+      <b id="kalib-judul">Berdiri di area masing-masing</b>
+      <span id="kalib-teks">Mundur sampai seluruh badan terlihat di kamera.</span>
+    </div>
+    <button class="tombol kecil" id="kalib-satu">Main 1 Pemain saja</button>
+    <button class="tombol kecil" id="kalib-kembali">Kembali</button>
+  </div>
+</section>
+
+<section id="menu" class="layar" hidden>
+  <div class="kartu lebar">
+    <h2>Pilih Permainan</h2>
+    <button class="tombol utama besar" id="btn-turnamen">Turnamen 3 Ronde<small>semua permainan berurutan, cari juaranya</small></button>
+    <div class="grid" id="daftar-game"></div>
+    <div id="papan-sesi"></div>
+    <div class="baris">
+      <button class="tombol kecil" id="btn-reset">Reset skor</button>
+      <button class="tombol kecil" id="btn-beranda">Ganti mode</button>
+    </div>
+  </div>
+</section>
+
+<section id="intro" class="layar" hidden>
+  <div class="kartu">
+    <p class="ronde" id="intro-ronde"></p>
+    <h1 class="judul-game" id="intro-nama"></h1>
+    <p class="sub" id="intro-slogan"></p>
+    <ul id="intro-petunjuk"></ul>
+    <button class="tombol utama" id="intro-mulai">Mulai <small>atau tekan Spasi</small></button>
+  </div>
+</section>
+
+<section id="hasil" class="layar" hidden>
+  <div class="kartu">
+    <p class="ronde" id="hasil-ronde"></p>
+    <h1 class="judul-game" id="hasil-judul"></h1>
+    <div id="hasil-skor" class="skor-besar"></div>
+    <div id="hasil-papan"></div>
+    <button class="tombol utama" id="hasil-lanjut"><span id="hasil-lanjut-teks">Lanjut</span><small>atau tekan Spasi</small></button>
+  </div>
+</section>
+
+<section id="akhir" class="layar" hidden>
+  <div class="kartu lebar">
+    <p class="ronde">Turnamen selesai</p>
+    <h1 class="judul-game" id="akhir-judul"></h1>
+    <div id="akhir-tabel"></div>
+    <div class="baris">
+      <button class="tombol utama" id="akhir-lagi">Main Lagi</button>
+      <button class="tombol kedua" id="akhir-menu">Ke Menu</button>
+    </div>
+  </div>
+</section>
+
+<aside id="bantuan-uji" hidden>
+  <b>Mode Uji</b>
+  <span><i class="p1"></i> P1: W A S D atau mouse = tangan · Q lompat · E jongkok</span>
+  <span id="bantuan-p2"><i class="p2"></i> P2: I J K L = tangan · U lompat · O jongkok</span>
+</aside>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
