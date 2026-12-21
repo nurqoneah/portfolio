@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Photobooth Koran</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style id="gaya-halaman-cetak"></style>
+</head>
+<body>
+  <header class="kepala">
+    <h1>Photobooth <span>Koran</span></h1>
+    <p id="status-wajah" class="lencana">Memuat deteksi wajah…</p>
+  </header>
+
+  <!-- ================= LAYAR FOTO ================= -->
+  <main id="layar-foto" class="layar">
+    <section class="panggung-kolom">
+      <div class="panggung">
+        <canvas id="live" width="960" height="720"></canvas>
+        <div id="hitung" class="hitung" hidden></div>
+        <div id="kilat" class="kilat"></div>
+        <div id="pesan-kamera" class="pesan-kamera" hidden></div>
+      </div>
+      <div id="thumbs" class="thumbs" aria-label="Hasil jepretan">
+        <div class="thumb">1</div><div class="thumb">2</div><div class="thumb">3</div><div class="thumb">4</div>
+      </div>
+      <div class="aksi-utama">
+        <button id="btn-mulai" class="tombol utama besar">Mulai foto (4 jepretan)</button>
+        <button id="btn-scan3d" class="tombol besar gelap">Scan wajah 3D</button>
+        <button id="btn-dunia" class="tombol besar hijau">Masuk dunia 3D</button>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <h2>Filter warna</h2>
+      <div id="pilih-filter" class="chip-grup"></div>
+
+      <h2>Stiker wajah</h2>
+      <div id="pilih-stiker" class="chip-grup"></div>
+      <p class="kecil">Stiker mengikuti posisi dan kemiringan wajah. Bisa beberapa orang sekaligus.</p>
+
+      <h2>Hitung mundur</h2>
+      <div id="pilih-timer" class="chip-grup">
+        <button class="chip" data-nilai="3">3 detik</button>
+        <button class="chip" data-nilai="5">5 detik</button>
+        <button class="chip" data-nilai="10">10 detik</button>
+      </div>
+
+      <h2>Sumber gambar</h2>
+      <div class="baris-tombol">
+        <button id="btn-kamera" class="tombol">Kamera</button>
+        <button id="btn-uji" class="tombol">Gambar uji</button>
+        <label class="tombol">Unggah foto<input id="unggah" type="file" accept="image/*" multiple hidden></label>
+      </div>
+      <p class="kecil">Tanpa kamera? Pakai gambar uji atau unggah sampai 4 foto.</p>
+    </aside>
+  </main>
+
+  <!-- ================= LAYAR WAJAH 3D ================= -->
+  <main id="layar-3d" class="layar" hidden>
+    <section class="panggung-kolom">
+      <div id="wadah-3d" class="panggung"></div>
+      <p id="info-3d" class="kecil"></p>
+    </section>
+    <aside class="panel">
+      <h2>Tampilan</h2>
+      <div id="pilih-mode3d" class="chip-grup"></div>
+      <h2>Gerak</h2>
+      <label class="centang"><input id="putar-3d" type="checkbox" checked> Putar otomatis</label>
+      <label class="centang"><input id="live-3d" type="checkbox"> Ikuti kamera langsung</label>
+      <p class="kecil">Seret gambar untuk memutar, gulir roda mouse untuk memperbesar.</p>
+      <div class="baris-tombol">
+        <button id="dunia-dari-3d" class="tombol hijau">Masuk dunia 3D</button>
+        <button id="scan-ulang-3d" class="tombol utama">Scan ulang</button>
+        <button id="simpan-3d" class="tombol">Simpan PNG</button>
+        <button id="kembali-3d" class="tombol">← Kembali</button>
+      </div>
+      <p class="kecil">Model dibuat dari 478 titik wajah. Yang terbentuk adalah bagian depan wajah, bukan kepala utuh.</p>
+    </aside>
+  </main>
+
+  <!-- ================= LAYAR DUNIA 3D ================= -->
+  <main id="layar-dunia" class="layar" hidden>
+    <section class="panggung-kolom">
+      <div class="panggung">
+        <div id="wadah-dunia" class="isi-panggung"></div>
+        <div id="hud-dunia" class="hud">⭐ 0 / 12</div>
+        <div class="dpad" aria-label="Tombol arah">
+          <button data-aksi="maju" class="dpad-atas">▲</button>
+          <button data-aksi="kiri" class="dpad-kiri">◀</button>
+          <button data-aksi="mundur" class="dpad-bawah">▼</button>
+          <button data-aksi="kanan" class="dpad-kanan">▶</button>
+          <button data-aksi="lompat" class="dpad-lompat">Lompat</button>
+        </div>
+      </div>
+    </section>
+    <aside class="panel">
+      <h2>Cara main</h2>
+      <p class="kecil" style="margin-top:0"><b>W A S D</b> atau tombol panah untuk jalan, <b>Shift</b> untuk lari, <b>Spasi</b> untuk lompat. Seret layar untuk memutar kamera, gulir untuk mendekat atau menjauh.</p>
+      <p class="kecil">Karakter, warga, patung raksasa, dan bulan memakai wajah hasil scan. Kumpulkan 12 bintang yang tersebar di taman.</p>
+      <h2>Kamera</h2>
+      <div class="baris-tombol" style="margin-top:0">
+        <button id="dunia-depan" class="tombol">Lihat wajahku</button>
+        <button id="dunia-belakang" class="tombol">Dari belakang</button>
+      </div>
+      <h2>Lainnya</h2>
+      <div class="baris-tombol" style="margin-top:0">
+        <button id="dunia-simpan" class="tombol">Simpan PNG</button>
+        <button id="dunia-keluar" class="tombol utama">← Keluar dari dunia</button>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ================= LAYAR HASIL ================= -->
+  <main id="layar-hasil" class="layar" hidden>
+    <section class="hasil-kepala">
+      <div class="tab-grup" role="tablist">
+        <button class="tab aktif" data-tab="strip" role="tab">Strip foto berwarna</button>
+        <button class="tab" data-tab="koran" role="tab">Koran mini (printer thermal)</button>
+      </div>
+      <button id="btn-ulangi" class="tombol">↺ Foto ulang</button>
+    </section>
+
+    <!-- ---- Strip ---- -->
+    <section id="tab-strip" class="tab-isi">
+      <div class="pratinjau"><div id="wadah-strip" class="wadah-kertas"></div></div>
+      <aside class="panel">
+        <h2>Bingkai</h2>
+        <div id="pilih-bingkai" class="chip-grup"></div>
+        <h2>Tulisan di bawah</h2>
+        <input id="strip-judul" class="isian" type="text" maxlength="28" value="Photobooth">
+        <label class="centang"><input id="strip-tanggal" type="checkbox" checked> Tampilkan tanggal</label>
+        <h2>Cetak di printer biasa</h2>
+        <select id="strip-kertas" class="isian">
+          <option value="4r2">Kertas foto 4R (10×15 cm), 2 strip berdampingan</option>
+          <option value="strip">Kertas strip 5×15 cm (2×6 inci)</option>
+          <option value="a4">Kertas A4, 1 strip ukuran asli</option>
+        </select>
+        <div class="baris-tombol">
+          <button id="strip-unduh" class="tombol utama">Unduh PNG</button>
+          <button id="strip-cetak" class="tombol utama">Cetak</button>
+        </div>
+        <h2>Kirim ke WhatsApp</h2>
+        <input id="strip-wa-nomor" class="isian" type="tel" inputmode="numeric" placeholder="Nomor WA, mis. 0812… (boleh kosong)">
+        <div class="baris-tombol" style="margin-top:0">
+          <button id="strip-wa" class="tombol wa">Kirim ke WhatsApp</button>
+          <button id="strip-bagikan" class="tombol">Bagikan…</button>
+        </div>
+        <p id="strip-wa-status" class="kecil"></p>
+      </aside>
+    </section>
+
+    <!-- ---- Koran ---- -->
+    <section id="tab-koran" class="tab-isi" hidden>
+      <div class="pratinjau"><div id="wadah-koran" class="wadah-kertas thermal"></div></div>
+      <aside class="panel">
+        <h2>Lebar kertas thermal</h2>
+        <div id="pilih-lebar" class="chip-grup">
+          <button class="chip" data-nilai="58">58 mm</button>
+          <button class="chip" data-nilai="80">80 mm</button>
+        </div>
+        <h2>Judul berita</h2>
+        <input id="koran-judul" class="isian" type="text" maxlength="70" placeholder="Kosongkan untuk judul acak">
+        <button id="koran-acak" class="tombol">🎲 Acak kata-kata</button>
+        <h2>Nama koran</h2>
+        <input id="koran-nama" class="isian" type="text" maxlength="24" value="Kabar Photobooth">
+        <h2>Tata letak</h2>
+        <select id="koran-tata" class="isian">
+          <option value="utama">1 foto utama + 3 foto kecil</option>
+          <option value="urut">4 foto besar berurutan (lebih panjang)</option>
+        </select>
+        <label class="label">Foto utama
+          <select id="koran-utama" class="isian">
+            <option value="1">Foto 1</option><option value="2">Foto 2</option>
+            <option value="3">Foto 3</option><option value="4">Foto 4</option>
+          </select>
+        </label>
+        <h2>Olah hitam-putih</h2>
+        <select id="koran-metode" class="isian"></select>
+        <label class="label">Kecerahan <output id="out-cerah">10</output>
+          <input id="koran-cerah" type="range" min="-60" max="60" value="10"></label>
+        <label class="label">Kontras <output id="out-kontras">15</output>
+          <input id="koran-kontras" type="range" min="-60" max="60" value="15"></label>
+        <p id="koran-info" class="kecil"></p>
+        <div class="baris-tombol">
+          <button id="koran-unduh" class="tombol utama">Unduh PNG</button>
+          <button id="koran-cetak" class="tombol utama">Cetak</button>
+        </div>
+        <h2>Kirim ke WhatsApp</h2>
+        <input id="koran-wa-nomor" class="isian" type="tel" inputmode="numeric" placeholder="Nomor WA, mis. 0812… (boleh kosong)">
+        <div class="baris-tombol" style="margin-top:0">
+          <button id="koran-wa" class="tombol wa">Kirim ke WhatsApp</button>
+          <button id="koran-bagikan" class="tombol">Bagikan…</button>
+        </div>
+        <p id="koran-wa-status" class="kecil"></p>
+        <details class="eksperimen">
+          <summary>Cetak langsung ESC/POS <span class="lencana kuning">eksperimental</span></summary>
+          <p class="kecil">Mengirim gambar langsung ke printer tanpa dialog cetak. Belum diuji pada printer fisik dan hanya jalan di Chrome/Edge. Kalau gagal, pakai tombol <b>Cetak</b> di atas.</p>
+          <label class="label">Kecepatan serial (baud)
+            <select id="escpos-baud" class="isian">
+              <option>9600</option><option>19200</option><option>38400</option><option selected>115200</option>
+            </select>
+          </label>
+          <div class="baris-tombol">
+            <button id="escpos-serial" class="tombol">Lewat Serial/Bluetooth</button>
+            <button id="escpos-usb" class="tombol">Lewat USB</button>
+          </div>
+          <p id="escpos-status" class="kecil"></p>
+        </details>
+      </aside>
+    </section>
+  </main>
+
+  <div id="area-cetak"></div>
+  <video id="video" playsinline muted hidden></video>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
