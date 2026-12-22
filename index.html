@@ -87,13 +87,6 @@ nav .scroll a:hover{color:var(--ink)}
 .links{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;font-weight:500}
 .links a{text-decoration:none;border-bottom:1px solid var(--acc);padding:6px 0}
 .links em{font-style:normal;color:var(--mute);font-weight:400;padding:6px 0}
-/* docs */
-.docs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,4vw,56px)}
-.docs ol{list-style:none;margin:0;padding:0;columns:2 260px;column-gap:28px}
-.docs li{break-inside:avoid;padding:12px 0;border-top:1px solid var(--line)}
-.docs li b{font-weight:500;display:block}
-.docs li span{font-size:14px;color:var(--mute)}
-@media(max-width:860px){.docs{grid-template-columns:minmax(0,1fr)}}
 /* skills */
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px}
 .meter{margin:10px 0}
@@ -121,7 +114,7 @@ footer .end{grid-column:1/-1;font-size:13px;color:#9a9fa7;padding-top:24px}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>Nurul Nyi Qoniah</b><div class="scroll"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#docs">Documentation</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></div></nav>
+<nav><div class="wrap"><b>Nurul Nyi Qoniah</b><div class="scroll"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></div></nav>
 
 <header class="band hero"><div class="wrap">
   <div>
@@ -206,15 +199,8 @@ footer .end{grid-column:1/-1;font-size:13px;color:#9a9fa7;padding-top:24px}
   <div class="groups" id="groups"></div>
 </div></section>
 
-<section class="band" id="docs"><div class="wrap docs">
-  <div>
-    <h2>Documentation that people actually use</h2>
-    <p class="lead" style="color:var(--mute)">A big part of an implementation is making the system understandable. These are guides, SOPs and audits I wrote for client projects in 2026. They are client-confidential, so only the subject is listed here.</p>
-  </div>
-  <ol id="doclist"></ol>
-</div></section>
 
-<section class="band" id="skills" style="border-top:1px solid var(--line)"><div class="wrap">
+<section class="band" id="skills"><div class="wrap">
   <h2>Skills, certificates and recognition</h2>
   <div class="skills">
     <div><h3>Hard skills</h3><div id="meters"></div><p style="font-size:13px;color:var(--mute);margin-top:8px">Bars show where I spend my working time, not a self-rating.</p></div>
@@ -293,21 +279,6 @@ const groups=[
 ];
 document.getElementById('groups').innerHTML=groups.map(g=>`<div><div class="ghead"><h3>${g.h}</h3><p>${g.s}</p></div><div class="cards">${g.items.map(i=>`<article class="card"><h3>${i.t}</h3><p>${i.d}</p><div class="tags">${i.k.map(k=>`<span>${k}</span>`).join('')}</div><div class="links">${i.l.map(x=>x[1]?`<a href="${x[1]}">${x[0]} ↗</a>`:`<em>${x[0]}</em>`).join('')}</div></article>`).join('')}</div></div>`).join('');
 
-const docs=[
- ["Month-end closing SOP","Finance in Odoo, step by step"],
- ["Account journey and journal mapping","How every transaction lands in the ledger"],
- ["Purchase, inventory and branch transfer SOP","Supply chain flows across branches"],
- ["Fixed asset reconciliation","Legacy register versus Odoo"],
- ["Inventory accounting and opening balance audit","Checks before go-live"],
- ["HR process audit","From manpower request to offboarding"],
- ["Owner dashboard reading guide","What each number means for decisions"],
- ["Budgeting in Odoo","Company and division budgets"],
- ["Connecting Shopee to Odoo","Marketplace integration tutorial"],
- ["Asset purchase flow","From request to capitalised asset"],
- ["HR module testing guide","Test scenarios for user acceptance"],
- ["Gap review: finance, purchase and inventory tickets","What Odoo covers versus what still needs work"]
-];
-document.getElementById('doclist').innerHTML=docs.map(d=>`<li><b>${d[0]}</b><span>${d[1]}</span></li>`).join('');
 
 const sk=[["Odoo ERP implementation and customisation",95,1],["Business process analysis",85],["Inventory and order management",85],["Excel: pivots, lookups, data processing",80],["Python, SQL and data visualisation",70],["Machine learning",55]];
 document.getElementById('meters').innerHTML=sk.map(s=>`<div class="meter"><div><span>${s[0]}</span></div><i><b class="${s[2]?'a':''}" style="width:${s[1]}%"></b></i></div>`).join('');
